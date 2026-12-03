@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,7 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#eeeae0">
   <meta name="description" content="A little universe of design, art, food, curiosity and imagination.">
-  <title>Your Name — A Mind Full of Little Things</title>
+  <title>Kriti Karki portfolio</title>
+  <script>
+    /* Skip the intro when returning from a project page or opening a section link */
+    try {
+      if (location.hash.length > 1 && location.hash !== "#home") {
+        document.documentElement.classList.add("skip-intro");
+      }
+    } catch (error) {}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -18,6 +25,7 @@
   <!-- CUSTOM CURSOR -->
   <div class="cursor"></div>
   <div class="cursor-follower"></div>
+  <div class="scroll-progress" id="scrollProgress"></div>
 
   <!-- INTRO / LOADER -->
   <section class="loader" id="loader">
@@ -39,21 +47,10 @@
       </div>
 
       <!-- FLOATING OBJECTS -->
-      <div class="float-object object-plate" data-float>
-        <div class="plate">
-          <span>♡</span>
-          <small>Anneyong!</small>
-        </div>
-      </div>
       <div class="float-object object-flower" data-float>✿</div>
-      <div class="float-object object-pencil" data-float>✎</div>
       <div class="float-object object-star" data-float>✧</div>
       <div class="float-object object-fruit" data-float>
         <div class="fruit">●</div>
-      </div>
-      <div class="float-object object-note" data-float>
-        <span>Made of</span>
-        <strong>Dreams<br>& Ideas.</strong>
       </div>
       <div class="float-object object-sparkle" data-float>✳</div>
 
@@ -77,14 +74,12 @@
 
     <!-- SCROLL INSTRUCTION -->
     <div class="loader-bottom">
-      <span>DESIGN / ART / LIFE / EVERYTHING</span>
       <div class="loader-scroll-prompt">
         <span>SCROLL TO STEP INSIDE</span>
         <div class="loader-scroll-icon">
           <i></i>
         </div>
       </div>
-      <span>TAKE YOUR TIME ♡</span>
     </div>
 
   </section>
@@ -94,27 +89,34 @@
 
     <!-- NAVIGATION -->
     <header class="navigation">
-      <a href="#home" class="nav-logo">
+      <a href="index.html" class="nav-logo" id="navLogo" aria-label="Kriti Karki, back to top">
         <span class="logo-mark">✳</span>
-        <span>the little things.</span>
+        <span>Kriti Karki</span>
       </a>
-      <button class="nav-menu" id="menuButton"
-        aria-label="Open navigation" aria-expanded="false">
-        <span>MENU</span>
-        <span class="menu-icon">
-          <i></i><i></i>
-        </span>
-      </button>
+      <div class="nav-right">
+        <a href="assets/resume/Kriti_Resume.pdf" download="Kriti_Karki_Resume.pdf" class="resume-btn nav-resume">
+          <span>DOWNLOAD RESUME</span>
+          <span>↓</span>
+        </a>
+        <button class="nav-menu" id="menuButton"
+          aria-label="Open navigation" aria-expanded="false">
+          <span>MENU</span>
+          <span class="menu-icon">
+            <i></i><i></i>
+          </span>
+        </button>
+      </div>
     </header>
 
     <!-- NAVIGATION PANEL -->
     <nav class="menu-panel" id="menuPanel">
       <span class="menu-label">WHERE TO EXPLORE?</span>
       <a href="#about"><small>01</small> The person behind it <span>↗</span></a>
-      <a href="#interests"><small>02</small> Things I love <span>↗</span></a>
-      <a href="#work"><small>03</small> Selected creations <span>↗</span></a>
-      <a href="#diary"><small>04</small> Little life diary <span>↗</span></a>
-      <a href="#contact"><small>05</small> Say hello <span>↗</span></a>
+      <a href="#experience"><small>02</small> Where I've worked <span>↗</span></a>
+      <a href="#tools"><small>03</small> What I work with <span>↗</span></a>
+      <a href="#work"><small>04</small> Selected creations <span>↗</span></a>
+      <a href="#diary"><small>05</small> Little life diary <span>↗</span></a>
+      <a href="#contact"><small>06</small> Say hello <span>↗</span></a>
     </nav>
     <main>
 
@@ -139,7 +141,7 @@
             <div class="opening-circle circle-one"></div>
             <div class="opening-circle circle-two"></div>
             <div class="opening-image">
-              <img src="assets/images/kriti.png" alt="A glimpse of me">
+              <img src="assets/images/whitebg.png" alt="A glimpse of me">
             </div>
           </div>
         </div>
@@ -163,7 +165,7 @@
           <div class="identity-description">
             <div class="portrait-wrap">
               <div class="portrait-frame">
-                <img src="assets/images/kriti.png" alt="Portrait of me">
+                <img src="assets/images/profile.png" alt="Portrait of me">
               </div>
               <span class="portrait-sticker">the human<br>behind the pixels ♡</span>
               <span class="portrait-star">✳</span>
@@ -186,7 +188,17 @@
                 and sometimes just thinking about what I'm going to eat next.
               </p>
               <div class="identity-signature">
+                <svg class="identity-signature-arrow" viewBox="0 0 90 70" aria-hidden="true" focusable="false">
+                  <path d="M84 63 C64 62 72 43 57 34 C46 27 39 16 22 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 6" />
+                  <path d="M22 16 40 7 36 27Z" fill="currentColor" />
+                </svg>
                 that's me, in a nutshell. ♡
+              </div>
+              <div class="identity-resume">
+                <a href="assets/resume/Kriti_Resume.pdf" download="Kriti_Karki_Resume.pdf" class="resume-btn">
+                  <span>DOWNLOAD RESUME</span>
+                  <span>↓</span>
+                </a>
               </div>
             </div>
           </div>
@@ -194,64 +206,112 @@
 
       </section>
 
-      <!-- CHAPTER 02: INTERESTS -->
-      <section class="personality" id="interests">
+      <!-- CHAPTER 02: WORK EXPERIENCE -->
+      <section class="personality experience" id="experience">
         <div class="section-heading">
           <div>
-            <span class="eyebrow">02 — THINGS THAT MAKE ME, ME</span>
-            <h2>My brain has<br><em>many tabs open.</em></h2>
+            <span class="eyebrow">02 — WHERE I'VE WORKED</span>
+            <h2>Where I've<br><em>put in the work.</em></h2>
           </div>
-          <p>
-            Some are creative, some are completely random, and some are just about food.
-          </p>
-        </div>
-        <p class="interest-instruction">
-          <span class="instruction-star">✳</span>
-          <b>CLICK A LITTLE WORLD TO EXPLORE IT</b>
-          <em>or drag them around</em>
-        </p>
-        <div class="interest-stage" id="interestStage">
-          <div class="interest-center">
-            <span>THE WAY<br>I SEE THE<br>WORLD</span>
+          <div class="experience-intro">
+            <p>
+              Three places I've worked, and what I actually did at each one.
+            </p>
+            <p class="interest-instruction">
+              <span class="instruction-star">✳</span>
+              <b>CLICK A COMPANY</b>
+              <em>or drag them around</em>
+            </p>
           </div>
-          <button class="interest-orb orb-design" data-interest="design">
-            <span class="orb-art">⌘</span>
-            <span class="orb-label">DESIGN</span>
-          </button>
-          <button class="interest-orb orb-food" data-interest="food">
-            <span class="orb-art">♡</span>
-            <span class="orb-label">FOOD</span>
-          </button>
-          <button class="interest-orb orb-art-world" data-interest="art">
-            <span class="orb-art">✿</span>
-            <span class="orb-label">ART</span>
-          </button>
-          <button class="interest-orb orb-wellness" data-interest="wellness">
-            <span class="orb-art">☼</span>
-            <span class="orb-label">WELLNESS</span>
-          </button>
-          <button class="interest-orb orb-dreams" data-interest="dreams">
-            <span class="orb-art">✧</span>
-            <span class="orb-label">DAYDREAMS</span>
-          </button>
         </div>
-        <div class="interest-detail" id="interestDetail" aria-live="polite">
-          <span class="detail-number">01 / CLICK AN ORBIT</span>
-          <h3>A little bit of everything.</h3>
-          <p>
-            Choose one of the floating worlds to discover
-            what lives inside my head.
-          </p>
-          <span class="detail-decoration">↗</span>
+        <div class="experience-layout">
+          <div class="experience-orbit">
+            <div class="interest-stage" id="experienceStage">
+              <div class="interest-center">
+                <span>WHERE<br>I'VE<br>WORKED</span>
+              </div>
+              <button type="button" class="interest-orb orb-col" data-experience="col" data-orbit-angle="210" aria-label="COL ThinkSpace">
+                <img class="orb-logo" src="assets/icons/companies/col-thinkspace.svg" alt="">
+                <span class="orb-label">COL<br>THINKSPACE</span>
+                <span class="orb-year">2024 – 25</span>
+              </button>
+              <button type="button" class="interest-orb orb-inv" data-experience="inv" data-orbit-angle="330" aria-label="InvenTech">
+                <img class="orb-logo" src="assets/icons/companies/inventech.svg" alt="">
+                <span class="orb-label">INVENTECH</span>
+                <span class="orb-year">2025 – 26</span>
+              </button>
+              <button type="button" class="interest-orb orb-rmt" data-experience="rmt" data-orbit-angle="110" aria-label="RankMeTop">
+                <img class="orb-logo" src="assets/icons/companies/rankmetop.svg" alt="">
+                <span class="orb-label">RANKMETOP</span>
+                <span class="orb-year">2026 – NOW</span>
+              </button>
+            </div>
+          </div>
+          <article class="exp-panel" id="expPanel" aria-live="polite">
+            <span class="detail-number" id="expIndex"></span>
+            <h3 id="expRole"></h3>
+            <p class="exp-company" id="expCompany"></p>
+            <p class="exp-meta" id="expMeta"></p>
+            <ul class="exp-list" id="expList"></ul>
+            <div class="work-tags" id="expTags"></div>
+          </article>
         </div>
 
       </section>
 
-      <!-- CHAPTER 03: PROJECTS -->
+      <!-- CHAPTER 03: TOOLS -->
+      <section class="tools" id="tools">
+        <div class="work-intro">
+          <div>
+            <span class="eyebrow">03 — MY LITTLE TOOLBOX</span>
+            <h2>What I work<br><em>with.</em></h2>
+          </div>
+          <p>
+            The tools I reach for when an idea
+            needs to become something real.
+          </p>
+        </div>
+        <div class="toolbox" id="toolbox">
+          <section class="toolbox-panel" data-panel="dev" aria-labelledby="tools-dev-title">
+          <div class="toolbox-info">
+            <span class="toolbox-icon">&lt;/&gt;</span>
+            <span class="toolbox-kicker">01 / BUILD</span>
+            <h3 id="tools-dev-title">Development</h3>
+            <p>Building responsive and performant web solutions.</p>
+            <span class="toolbox-count">05 TOOLS</span>
+          </div>
+          <div class="toolbox-grid">
+            <div class="tool-tile" style="--i:0" tabindex="0"><span class="tile-no">01</span><img class="tile-logo" src="assets/icons/tools/html5.svg" alt=""><b>HTML5</b></div>
+            <div class="tool-tile" style="--i:1" tabindex="0"><span class="tile-no">02</span><img class="tile-logo" src="assets/icons/tools/css3.svg" alt=""><b>CSS3</b></div>
+            <div class="tool-tile" style="--i:2" tabindex="0"><span class="tile-no">03</span><img class="tile-logo" src="assets/icons/tools/javascript.svg" alt=""><b>JavaScript</b></div>
+            <div class="tool-tile" style="--i:3" tabindex="0"><span class="tile-no">04</span><img class="tile-logo" src="assets/icons/tools/php.svg" alt=""><b>PHP</b></div>
+            <div class="tool-tile" style="--i:4" tabindex="0"><span class="tile-no">05</span><img class="tile-logo" src="assets/icons/tools/laravel.svg" alt=""><b>Laravel</b></div>
+          </div>
+        </section>
+        <section class="toolbox-panel" data-panel="design" aria-labelledby="tools-design-title">
+          <div class="toolbox-info">
+            <span class="toolbox-icon">✎</span>
+            <span class="toolbox-kicker">02 / CREATE</span>
+            <h3 id="tools-design-title">Design &amp; Content</h3>
+            <p>Designing beautiful interfaces and engaging visual content.</p>
+            <span class="toolbox-count">05 TOOLS</span>
+          </div>
+          <div class="toolbox-grid">
+            <div class="tool-tile" style="--i:0" tabindex="0"><span class="tile-no">01</span><img class="tile-logo" src="assets/icons/tools/figma.svg" alt=""><b>Figma</b></div>
+            <div class="tool-tile" style="--i:1" tabindex="0"><span class="tile-no">02</span><img class="tile-logo" src="assets/icons/tools/photoshop.svg" alt=""><b>Photoshop</b></div>
+            <div class="tool-tile" style="--i:2" tabindex="0"><span class="tile-no">03</span><img class="tile-logo" src="assets/icons/tools/illustrator.svg" alt=""><b>Illustrator</b></div>
+            <div class="tool-tile" style="--i:3" tabindex="0"><span class="tile-no">04</span><img class="tile-logo" src="assets/icons/tools/canva.svg" alt=""><b>Canva</b></div>
+            <div class="tool-tile" style="--i:4" tabindex="0"><span class="tile-no">05</span><img class="tile-logo" src="assets/icons/tools/capcut.svg" alt=""><b>CapCut</b></div>
+          </div>
+        </section>
+        </div>
+      </section>
+
+      <!-- CHAPTER 04: PROJECTS -->
       <section class="work" id="work">
         <div class="work-intro">
           <div>
-            <span class="eyebrow">03 — THOUGHTS MADE TANGIBLE</span>
+            <span class="eyebrow">04 — THOUGHTS MADE TANGIBLE</span>
             <h2>Things I've<br><em>brought to life.</em></h2>
           </div>
           <p>
@@ -261,109 +321,61 @@
           </p>
         </div>
         <div class="work-toolbar">
-          <span class="work-count">A CURATED COLLECTION / 04 PROJECTS</span>
+          <span class="work-count">A CURATED COLLECTION / 02 PROJECTS</span>
           <div class="work-filters">
-            <button class="work-filter active" data-filter="all">ALL <span>04</span></button>
+            <button class="work-filter active" data-filter="all">ALL <span>02</span></button>
             <button class="work-filter" data-filter="uiux">UI / UX</button>
-            <button class="work-filter" data-filter="web">WEB</button>
-            <button class="work-filter" data-filter="creative">CREATIVE</button>
           </div>
         </div>
         <div class="work-list">
           <article class="work-card" data-category="uiux">
-            <a href="#" class="work-visual" aria-label="Open project one">
-              <img src="assets/project/project-01.jpg" alt="First project preview">
+            <a href="project.html?id=ampm" class="work-visual" aria-label="Open project: AM PM Ohio Website">
+              <img src="https://kitto2.github.io/portfolio.github.io/assets/images/portfolio/web-design/ampmohio%20cover.png" alt="AM PM Ohio Website preview">
               <div class="work-visual-overlay">
                 <span>EXPLORE CASE STUDY</span>
                 <span>↗</span>
               </div>
               <span class="work-number">01</span>
-              <span class="work-type-stamp">USER EXPERIENCE</span>
+              <span class="work-type-stamp">WEBSITE DESIGN</span>
             </a>
             <div class="work-description">
               <div>
-                <span class="work-kicker">UI / UX DESIGN · PROJECT 01</span>
-                <h3>Project title goes here.</h3>
-                <p>A short, meaningful explanation of the challenge, the idea and the experience I created.</p>
+                <span class="work-kicker">WEBSITE DESIGN · PROJECT 01</span>
+                <h3><a href="project.html?id=ampm">AM PM Ohio Website</a></h3>
+                <p>Designing the AM PM Ohio website from the ground up, establishing its visual direction and four key pages within a tight timeline.</p>
                 <div class="work-tags">
-                  <span>UX Research</span>
-                  <span>Wireframes</span>
-                  <span>UI Design</span>
+                  <span>UI/UX Design</span>
+                  <span>Visual Direction</span>
+                  <span>Figma</span>
                 </div>
               </div>
-              <a href="#" class="work-arrow" aria-label="View project">↗</a>
+              <a href="project.html?id=ampm" class="work-arrow" aria-label="View project: AM PM Ohio Website">↗</a>
             </div>
           </article>
-          <article class="work-card" data-category="web">
-            <a href="#" class="work-visual" aria-label="Open project two">
-              <img src="assets/project/project-02.jpg" alt="Second project preview">
+          <article class="work-card" data-category="uiux">
+            <a href="project.html?id=lucen" class="work-visual" aria-label="Open project: Lucen Website">
+              <img src="https://kitto2.github.io/portfolio.github.io/assets/images/portfolio/web-design/lucen%20cover%20-internal.png" alt="Lucen Website preview">
               <div class="work-visual-overlay">
                 <span>EXPLORE CASE STUDY</span>
                 <span>↗</span>
               </div>
               <span class="work-number">02</span>
-              <span class="work-type-stamp">DIGITAL EXPERIENCE</span>
+              <span class="work-type-stamp">DESKTOP & MOBILE</span>
             </a>
             <div class="work-description">
               <div>
-                <span class="work-kicker">WEB DESIGN · PROJECT 02</span>
-                <h3>Another little creation.</h3>
-                <p>A digital experience that brings visual storytelling and practical functionality together.</p>
+                <span class="work-kicker">WEBSITE DESIGN · PROJECT 02</span>
+                <h3><a href="project.html?id=lucen">Lucen Website</a></h3>
+                <p>A complete website experience for Lucen, turning SEO-focused content into clear desktop and mobile interfaces.</p>
                 <div class="work-tags">
-                  <span>Web Design</span>
-                  <span>Visual Design</span>
+                  <span>UI/UX Design</span>
+                  <span>Responsive Design</span>
+                  <span>Figma</span>
                 </div>
               </div>
-              <a href="#" class="work-arrow" aria-label="View project">↗</a>
+              <a href="project.html?id=lucen" class="work-arrow" aria-label="View project: Lucen Website">↗</a>
             </div>
           </article>
-          <article class="work-card" data-category="uiux">
-            <a href="#" class="work-visual" aria-label="Open project three">
-              <img src="assets/project/project-03.jpg" alt="Third project preview">
-              <div class="work-visual-overlay">
-                <span>EXPLORE CASE STUDY</span>
-                <span>↗</span>
-              </div>
-              <span class="work-number">03</span>
-              <span class="work-type-stamp">PRODUCT THINKING</span>
-            </a>
-            <div class="work-description">
-              <div>
-                <span class="work-kicker">PRODUCT DESIGN · PROJECT 03</span>
-                <h3>Made with intention.</h3>
-                <p>Turning a problem into a clearer, more enjoyable and more intuitive experience.</p>
-                <div class="work-tags">
-                  <span>Product Design</span>
-                  <span>Prototyping</span>
-                </div>
-              </div>
-              <a href="#" class="work-arrow" aria-label="View project">↗</a>
-            </div>
-          </article>
-          <article class="work-card" data-category="creative">
-            <a href="#" class="work-visual" aria-label="Open project four">
-              <img src="assets/project/project-04.jpg" alt="Fourth project preview">
-              <div class="work-visual-overlay">
-                <span>EXPLORE PROJECT</span>
-                <span>↗</span>
-              </div>
-              <span class="work-number">04</span>
-              <span class="work-type-stamp">CREATIVE EXPERIMENT</span>
-            </a>
-            <div class="work-description">
-              <div>
-                <span class="work-kicker">CREATIVE DIRECTION · PROJECT 04</span>
-                <h3>A happy little experiment.</h3>
-                <p>An exploration of ideas, visual identity, storytelling and creative possibilities.</p>
-                <div class="work-tags">
-                  <span>Art Direction</span>
-                  <span>Storytelling</span>
-                </div>
-              </div>
-              <a href="#" class="work-arrow" aria-label="View project">↗</a>
-            </div>
-          </article>
-        </div>
         <div class="work-end">
           <span>EVERY PROJECT HAS A STORY.</span>
           <span>THESE ARE A FEW OF MINE. ♡</span>
@@ -371,11 +383,11 @@
 
       </section>
 
-      <!-- CHAPTER 04: DIARY -->
+      <!-- CHAPTER 05: DIARY -->
       <section class="diary" id="diary">
         <div class="diary-header">
           <div>
-            <span class="eyebrow">04 — THE OFF-SCREEN VERSION</span>
+            <span class="eyebrow">05 — THE OFF-SCREEN VERSION</span>
             <h2>Little things<br><em>worth keeping.</em></h2>
           </div>
           <p>
@@ -423,10 +435,10 @@
 
       </section>
 
-      <!-- CHAPTER 05: CONTACT -->
+      <!-- CHAPTER 06: CONTACT -->
       <section class="contact" id="contact">
         <div class="contact-orbit"></div>
-        <span class="eyebrow">05 — UNTIL OUR NEXT LITTLE ADVENTURE</span>
+        <span class="eyebrow">06 — UNTIL OUR NEXT LITTLE ADVENTURE</span>
         <div class="contact-star">✳</div>
         <h2>
           Have something<br>
@@ -451,7 +463,7 @@
     <!-- FOOTER -->
     <footer class="footer">
       <a href="#home" class="footer-logo">
-        the little things. <span>✳</span>
+        Kriti Karki <span>✳</span>
       </a>
       <div class="footer-socials">
         <a href="https://www.linkedin.com/in/kriti-karki-2361191ab/" target="_blank" rel="noreferrer">LINKEDIN ↗</a>
@@ -476,7 +488,7 @@
         <span>CLOSE</span><i>✕</i>
       </button>
       <span class="drawer-star">✳</span>
-      <span class="eyebrow">05 — SAY HELLO</span>
+      <span class="eyebrow">06 — SAY HELLO</span>
       <h2 id="drawerTitle">Tell me <em>everything.</em></h2>
       <p class="drawer-intro">
         A project, a collaboration or just a good idea.
