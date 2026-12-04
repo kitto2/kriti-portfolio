@@ -4649,3 +4649,74 @@ body.on-olive .menu-icon i { background: var(--cream); }
   .pc-overview-layout .pc-role-list, .pc-overview-layout .pc-objective-row { grid-template-columns: 1fr; }
   .pc-overview-layout .pc-role-list .pc-role-row { min-height: 0; }
 }
+/* Cross-platform mobile refinements for Android Chrome and iPhone Safari. */
+.sparkle-vector { display: inline-block; width: 1em; height: 1em; fill: currentColor; vertical-align: middle; }
+@media (max-width: 720px) {
+  /* Keep the top orbit node clear of the company instruction line. */
+  .experience-layout { margin-top: clamp(30px, 5vh, 44px); }
+  .experience .experience-intro .interest-instruction { margin-bottom: 0; }
+  /* Give each toolbox group the full phone width for readable icons and labels. */
+  .toolbox { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .toolbox-panel { width: 100%; }
+  .toolbox-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; padding: 10px; }
+  .tool-tile { min-height: 108px; padding: 9px 4px; }
+  .tile-logo { width: 36px; height: 36px; }
+  .tool-tile b { font-size: 9px; line-height: 1.25; letter-spacing: .1px; overflow-wrap: anywhere; }
+}
+@media (max-width: 400px) {
+  .toolbox-info p { display: block; font-size: 10px; line-height: 1.4; }
+  .toolbox-info { min-height: 78px; }
+  .toolbox-grid { gap: 5px; padding: 8px; }
+  .tool-tile { min-height: 100px; }
+  .tool-tile b { font-size: 8px; }
+}
+/* Keep each project action in a reserved slot beside its title and details. */
+@media (min-width: 721px) {
+  .work-description { display: grid; grid-template-columns: minmax(0, 1fr) 48px; align-items: start; gap: 12px; }
+  .work-description > div { min-width: 0; }
+  .work-description h3, .work-description p { max-width: 100%; }
+  .work-arrow { width: 44px; height: 44px; display: grid; place-items: center; flex: none; border: 1px solid var(--line); border-radius: 50%; line-height: 1; }
+  .work-card:hover .work-arrow { transform: translate(2px, -2px) rotate(45deg); }
+}
+/* Image hover animates only its own overlay arrow; the card link stays put. */
+@media (min-width: 721px) {
+  .work-card:hover .work-arrow { transform: none; }
+  .work-description:hover .work-arrow { transform: translate(2px, -2px) rotate(45deg); }
+}
+/* Mobile spacing corrections for opening, portrait arrow, tools and project footer. */
+@media (max-width: 720px) {
+  .opening { height: 94svh; min-height: 600px; padding: 74px 6% 16px; }
+  .opening-visual { --ov-h: clamp(260px, 42vh, 330px); }
+  .opening-bottom-note { bottom: 10%; }
+  .scroll-cue { width: 100%; justify-content: center; gap: 9px; font-size: 9px; letter-spacing: .45px; white-space: nowrap; transform: translateY(-24px); }
+  .scroll-cue > span { white-space: nowrap; }
+  .scroll-indicator { height: 24px; }
+  .identity-signature-arrow { width: 62px; height: 48px; left: -43px; top: -48px; }
+  .tools { min-height: 100svh; padding: clamp(34px, 5vh, 48px) 6%; justify-content: center; }
+  .tools .work-intro { margin-bottom: 18px; }
+  .toolbox { gap: 14px; }
+  .toolbox-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 10px; }
+  .tool-tile { min-height: 108px; padding: 10px 6px; }
+  .tile-logo { width: 38px; height: 38px; }
+  .tile-no { font-size: 8px; }
+  .tool-tile b { font-size: 9px; line-height: 1.25; letter-spacing: .2px; overflow-wrap: normal; }
+  .work-end { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 10px; margin-top: 42px; padding-top: 22px; font-size: 8.5px; letter-spacing: .4px; line-height: 1.5; }
+  .work-end span:last-child { text-align: right; }
+}
+@media (max-width: 400px) {
+  .opening { height: 94svh; min-height: 580px; padding-top: 70px; }
+  .scroll-cue { font-size: 8.5px; letter-spacing: .3px; gap: 7px; }
+  .scroll-indicator { height: 20px; }
+  .toolbox-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 8px; }
+  .tool-tile { min-height: 102px; }
+  .tool-tile b { font-size: 8.5px; }
+  .work-end { font-size: 8px; letter-spacing: .25px; }
+}
+/* Keep the mobile opening cue legible without allowing it to wrap. */
+@media (max-width: 720px) { .scroll-cue { font-size: 10px; letter-spacing: .35px; } }
+@media (max-width: 400px) { .scroll-cue { font-size: 9.5px; letter-spacing: .25px; } }
+/* The signature caption and arrow are hidden on phones only. */
+@media (max-width: 720px) {
+  .identity-signature { display: none; }
+  .identity-signature-arrow { display: none; }
+}
