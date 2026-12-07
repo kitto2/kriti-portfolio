@@ -100,6 +100,53 @@ const CASE_STUDIES = [
     outcome: { text: "A set of desktop and mobile designs covering the homepage, service pages and blog pages, bringing the supplied SEO content into one consistent visual experience.", chips: ["Homepage", "Service Pages", "Blog Pages", "Mobile Designs"] },
     learned: "Working with content that was already defined and turning it into complete layouts across different page types, with mobile designed alongside desktop."
   }
+  ,
+  {
+    id: "airdoneright", number: "03", category: "uiux",
+    liveUrl: "https://airdonerighthvac.com/",
+    kicker: "WEBSITE DESIGN · PROJECT 03", stamp: "HOMEPAGE & SERVICES",
+    cardTitle: "AirDoneRight HVAC", title: ["AirDoneRight HVAC", "website design."],
+    summary: "Transforming an inconsistent HVAC website into a clean, structured and user-friendly digital experience. Designed the homepage and services page with a cohesive visual direction, clearer content hierarchy and intuitive navigation.",
+    tags: ["UI/UX Design", "Website Design", "Figma", "Visual Design"],
+    intro: "Transforming an inconsistent HVAC website into a clean, structured and user-friendly digital experience. Designed the homepage and services page with a cohesive visual direction, clearer content hierarchy and intuitive navigation.",
+    chips: ["UI/UX Design", "Website Design", "Homepage", "Services Page", "Figma"],
+    meta: [["Role", "UI/UX Designer"], ["Tool", "Figma"], ["Deliverables", "Homepage & Services Page"], ["Collaboration", "Developer"]],
+    cover: "assets/images/airdoneright/air done cover.jpg", preserveCover: true, accent: "#c3dced", glyph: "✧",
+    overview: [
+      "AirDoneRight is an HVAC service business offering heating and cooling solutions. This project focused on redesigning its homepage and services page to create a more professional, organised and user-friendly experience.",
+      "The starting website had minimal information, inconsistent typography, multiple colours and no clearly defined visual direction. My goal was to bring everything together through a consistent visual language, clearer content hierarchy and an intuitive layout."
+    ],
+    role: [
+      { title: "Visual Direction", text: "Established a consistent visual identity by refining typography, colours and overall layout." },
+      { title: "UI/UX Design", text: "Designed the homepage and services page in Figma, focusing on clear content hierarchy and intuitive navigation." },
+      { title: "Developer Collaboration", text: "Collaborated with the developer to communicate design decisions and ensure a clear, practical handoff." }
+    ],
+    deliverables: ["Homepage", "Services Page"],
+    objectives: [
+      { title: "Create Visual Consistency", text: "Replace inconsistent fonts and colours with a cohesive and professional design language." },
+      { title: "Simplify Content Structure", text: "Organise limited and SEO-focused content into clear, meaningful sections without overwhelming visitors." },
+      { title: "Improve User Experience", text: "Make HVAC services easier to explore through intuitive navigation and clear contact opportunities." },
+      { title: "Deliver Within Timeline", text: "Establish a clear design direction and collaborate efficiently to achieve client approval within a limited timeframe." }
+    ],
+    challenge: {
+      intro: "The existing website lacked a clear visual direction and structured content. Multiple fonts and colours were being used without consistency, and the limited information had no meaningful layout or hierarchy.",
+      points: [
+        "Establishing a consistent design direction from an unstructured starting point.",
+        "Organising SEO-focused content without making the pages feel crowded.",
+        "Working within a limited timeframe.",
+        "Collaborating with the developer to ensure clear design handoff and implementation."
+      ]
+    },
+    screens: [
+      { label: "Homepage Design · Page 01", title: "Homepage Design", text: "The homepage establishes the website's visual direction, introduces the business and organises its primary information and service entry points.", images: [{ src: "assets/images/airdoneright/homepage design airdone.jpg", kind: "desktop" }] },
+      { label: "Service Page Design · Page 02", title: "Service Page Design", text: "The services page presents HVAC offerings in a more organised and understandable structure, helping visitors explore the available services.", images: [{ src: "assets/images/airdoneright/service page airdone.jpg", kind: "desktop" }] }
+    ],
+    outcome: {
+      text: "The final designs brought consistency and structure to the website. Both pages followed a unified visual direction, with clearer typography, organised content and a more intentional layout. The client approved the designs, and the structured layout helped the team move forward with implementation within the limited timeframe.",
+      chips: ["Design Approved", "Homepage", "Services Page", "Developer Handoff"]
+    }
+  }
+
 ];
 
 const PROJECTS = CASE_STUDIES;
@@ -471,6 +518,7 @@ function initProjectPage() {
   const overview = Array.isArray(project.overview) ? project.overview : (project.overview ? [project.overview] : []);
   const shotsFlat = project.images || [];
   const sections = [];
+  const preScreenSections = [];
   const frame = (img, i) => {
     const mobile = img.kind === "mobile";
     return `<figure class="pc-frame ${mobile ? "mobile" : ""} pc-reveal">
@@ -495,6 +543,10 @@ function initProjectPage() {
       ${objectiveRows ? `<div class="pc-objectives-block"><div class="pc-objectives-heading"><h3>Objectives &amp; goals</h3><span class="eyebrow">PROJECT FOCUS</span></div><div class="pc-objective-row">${objectiveRows}</div></div>` : ""}
     </div>`]);
   }
+  if (project.challenge) {
+    const challengePoints = (project.challenge.points || []).map(point => `<li>${e(point)}</li>`).join("");
+    preScreenSections.push(["The Challenge", `<div class="pc-challenge"><p class="pc-lead">${e(project.challenge.intro || "")}</p>${challengePoints ? `<ul class="pd-list">${challengePoints}</ul>` : ""}</div>`]);
+  }
   // Objectives and goals are presented with the overview above, before the design screens.
   // 05 Design system / direction (only what the project has)
   const d = project.design;
@@ -513,6 +565,7 @@ function initProjectPage() {
         <div class="pc-reveal">${s[1]}</div>
       </div>
     </section>`;
+  const preScreenSectionsHTML = preScreenSections.map((s, i) => renderSection(s, i + 3, i + 1)).join("");
   const overviewSection = sections.find(s => s[0] === "Project overview");
   const extraSections = sections.filter(s => s[0] !== "Project overview");
   // Page-by-page screens
@@ -525,7 +578,7 @@ function initProjectPage() {
       const hasTall = imgs.some(m => m.kind !== "mobile");
       return `<section class="pc-sec pc-screen ${(i + 1) % 2 ? "alt" : ""}">
         <div class="pc-inner">
-          <div class="pc-head pc-reveal"><span class="eyebrow">${String(i + 3).padStart(2, "0")} · ${e(sc.label)}</span><h2>${e(sc.title)}</h2></div>
+          <div class="pc-head pc-reveal"><span class="eyebrow">${String(i + preScreenSections.length + 3).padStart(2, "0")} · ${e(sc.label)}</span><h2>${e(sc.title)}</h2></div>
           ${sc.text ? `<p class="pc-text pc-screen-text pc-reveal">${e(sc.text)}</p>` : ""}
           <div class="pc-shots ${layout}">${imgs.map(frame).join("")}</div>
           ${imgs.length ? `<p class="pc-hint">click a design to view it full size and zoom in</p>` : ""}
@@ -535,7 +588,7 @@ function initProjectPage() {
   }
   const overviewHTML = overviewSection ? renderSection(overviewSection, 2, 0) : "";
   const sectionsHTML = extraSections.map((s, i) => renderSection(s, i + (project.screens ? project.screens.length : 0) + 3, i + (project.screens ? project.screens.length : 0) + 1)).join("");
-  const total = sections.length + (project.screens ? project.screens.length : 0);
+  const total = sections.length + preScreenSections.length + (project.screens ? project.screens.length : 0);
   const galleryItems = project.cover ? shotsFlat : shotsFlat.slice(1);
   const galleryHTML = galleryItems.length ? `<section class="pc-sec ${total % 2 ? "alt" : ""}"><div class="pc-inner">
       <div class="pc-head pc-reveal"><span class="eyebrow">${String(total + 2).padStart(2, "0")}</span><h2>Selected screens</h2></div>
@@ -558,7 +611,7 @@ function initProjectPage() {
     </section>
     <section class="pd-visual pc-cover">
       <div class="pd-visual-frame" style="--accent:${project.accent}">
-        ${cover ? `<img src="${e(cover)}" alt="${e(project.cardTitle)} cover" data-zoom>` : `<span class="pd-visual-number">${project.number}</span>`}
+        ${cover ? `<img src="${e(cover)}" alt="${e(project.cardTitle)} cover" data-zoom ${project.preserveCover ? 'style="height:auto;max-height:100%;object-fit:contain;transform:none"' : ""}>` : `<span class="pd-visual-number">${project.number}</span>`}
         <span class="pd-visual-glyph">${project.glyph}</span>
         <span class="pd-visual-stamp">${e(project.stamp)}</span>
       </div>
@@ -568,6 +621,7 @@ function initProjectPage() {
       </div>
     </section>
     ${overviewHTML}
+    ${preScreenSectionsHTML}
     ${screensHTML}
     ${sectionsHTML}
     ${galleryHTML}
@@ -585,11 +639,13 @@ function initProjectPage() {
   const heroImg = main.querySelector(".pd-visual-frame img");
   if (heroImg) {
     heroImg.addEventListener("error", () => { heroImg.outerHTML = `<span class="pd-visual-number">${project.number}</span>`; });
-    let t = false;
-    window.addEventListener("scroll", () => {
-      if (t) return; t = true;
-      requestAnimationFrame(() => { t = false; heroImg.style.transform = `translateY(${Math.min(window.scrollY, 900) * .07}px) scale(1.08)`; });
-    }, { passive: true });
+    if (!project.preserveCover) {
+      let t = false;
+      window.addEventListener("scroll", () => {
+        if (t) return; t = true;
+        requestAnimationFrame(() => { t = false; heroImg.style.transform = `translateY(${Math.min(window.scrollY, 900) * .07}px) scale(1.08)`; });
+      }, { passive: true });
+    }
   }
   const items = main.querySelectorAll(".pc-reveal");
   if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
