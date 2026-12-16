@@ -4753,3 +4753,42 @@ body.on-olive .menu-icon i { background: var(--cream); }
   }
   .pc-challenge .pd-list li { padding-bottom: 12px; }
 }
+
+/* UX case study story: user/business needs and grounded design rationale. */
+.pc-ux-needs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 3vw, 42px);
+  margin: 0 0 8px;
+}
+.pc-ux-needs article {
+  padding: 20px 22px;
+  border-left: 2px solid var(--terracotta);
+  background: rgba(255,255,255,.28);
+}
+.pc-ux-needs article:nth-child(2) { border-left-color: var(--olive); }
+.pc-ux-needs .eyebrow { display: block; margin-bottom: 10px; }
+.pc-ux-needs p, .pc-ux-decision p { color: var(--muted); font-size: 15px; line-height: 1.65; }
+.pc-ux-approach > .pc-lead { max-width: 920px; margin-bottom: 28px; }
+.pc-ux-decisions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+.pc-ux-decision {
+  min-width: 0;
+  padding: clamp(18px, 2.5vw, 28px);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  transition: background .25s, transform .25s;
+}
+.pc-ux-decision:hover { background: rgba(255,255,255,.35); transform: translateY(-2px); }
+.pc-ux-decision > span { color: var(--terracotta); font: 12px/1.4 var(--mono); letter-spacing: 1px; }
+.pc-ux-decision h3 { margin: 10px 0 8px; color: var(--dark); font: 400 clamp(20px, 2vw, 26px)/1.2 var(--serif); }
+@media (max-width: 800px) {
+  .pc-ux-needs { grid-template-columns: 1fr; }
+  .pc-ux-needs article { padding: 16px 18px; }
+  .pc-ux-decisions { grid-template-columns: 1fr; }
+  .pc-ux-decision { padding: 18px; }
+}

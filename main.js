@@ -150,6 +150,43 @@ const CASE_STUDIES = [
 ];
 
 const PROJECTS = CASE_STUDIES;
+// UX STORY: project-specific user and business context, design approach, and rationale.
+const UX_STORY = {
+  ampm: {
+    userNeed: "People looking for heating and cooling services need to quickly understand what is offered and where to go next.",
+    businessNeed: "The business needed a distinctive website that could attract visitors and encourage service enquiries.",
+    approach: "With a short delivery timeline and no formal wireframes, I moved directly into visual design, shaping the information hierarchy around the essential pages and keeping SEO-conscious content readable.",
+    decisions: [
+      { title: "Service discoverability", text: "Gave the service information a clear place in the page structure so visitors can find relevant offerings." },
+      { title: "Page hierarchy", text: "Organised the four key pages around their different purposes while carrying one visual direction across the site." },
+      { title: "Distinctive visual direction", text: "Explored colour options with the team, then applied the agreed direction consistently across the pages." },
+      { title: "Development handoff", text: "Completed the page designs in under a week so the developer could begin the following week." }
+    ]
+  },
+  lucen: {
+    userNeed: "Visitors need the site's information and the application's purpose to be presented in a clear, connected interface.",
+    businessNeed: "SEO and lead-generation considerations informed how the website content and entry points were organised.",
+    approach: "I first explored the existing application to understand its functionality and working mechanism. That understanding informed the new design, alongside the website's content and SEO considerations.",
+    decisions: [
+      { title: "Start from the existing app", text: "Used exploration of the application's current functionality as the basis for the new interface." },
+      { title: "Relate screens to the experience", text: "Designed the supplied page types as parts of one website, keeping their presentation consistent." },
+      { title: "Support discoverability", text: "Considered SEO and lead generation while organising website information." },
+      { title: "Design across screen sizes", text: "Created desktop and mobile layouts for the pages shown in the existing project designs." }
+    ]
+  },
+  airdoneright: {
+    userNeed: "People seeking HVAC help need to understand the available services, find relevant information and see how to contact the business.",
+    businessNeed: "The business needed a more professional, coherent website with clear opportunities for customers to get in touch.",
+    approach: "I reviewed other HVAC websites for design references, then established a consistent visual direction and organised the available, SEO-focused content for desktop and mobile.",
+    decisions: [
+      { title: "Homepage organisation", text: "Structured the homepage to introduce the business and make its primary information and service entry points easier to scan." },
+      { title: "Service presentation", text: "Grouped HVAC offerings into a clearer page structure to help visitors explore the services." },
+      { title: "Consistent visual language", text: "Unified typography, colour and layout to address the original site's inconsistent styling." },
+      { title: "Responsive and actionable", text: "Designed desktop and mobile interfaces with straightforward navigation and visible contact opportunities." }
+    ]
+  }
+};
+
 
 // =====================================
 // CONTENT: WORK EXPERIENCE (from the resume)
@@ -547,7 +584,16 @@ function initProjectPage() {
     const challengePoints = (project.challenge.points || []).map(point => `<li>${e(point)}</li>`).join("");
     preScreenSections.push(["The Challenge", `<div class="pc-challenge"><p class="pc-lead">${e(project.challenge.intro || "")}</p>${challengePoints ? `<ul class="pd-list">${challengePoints}</ul>` : ""}</div>`]);
   }
-  // Objectives and goals are presented with the overview above, before the design screens.
+  const story = UX_STORY[project.id];
+  if (story) {
+    const needs = `<div class="pc-ux-needs">
+      <article><span class="eyebrow">USER NEED</span><p>${e(story.userNeed)}</p></article>
+      <article><span class="eyebrow">BUSINESS NEED</span><p>${e(story.businessNeed)}</p></article>
+    </div>`;
+    preScreenSections.push(["User & business needs", needs]);
+    const decisions = (story.decisions || []).map((item, i) => `<article class="pc-ux-decision"><span>${String(i + 1).padStart(2, "0")}</span><h3>${e(item.title)}</h3><p>${e(item.text)}</p></article>`).join("");
+    preScreenSections.push(["Design approach & decisions", `<div class="pc-ux-approach"><p class="pc-lead">${e(story.approach)}</p><div class="pc-ux-decisions">${decisions}</div></div>`]);
+  }  // Objectives and goals are presented with the overview above, before the design screens.
   // 05 Design system / direction (only what the project has)
   const d = project.design;
   if (d) {
